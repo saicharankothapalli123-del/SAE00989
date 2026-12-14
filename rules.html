@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b18">
+
+    <title>DCPL - Tournament Rules</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <style>
+        .rules-page-title {
+            text-align: center;
+            color: #2695ff;
+            margin: 25px 0;
+        }
+
+        .rules-content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+            color: #e4edff;
+            margin-top: 15px;
+        }
+
+        .rules-empty {
+            text-align: center;
+            color: #a9bdd8;
+            padding: 25px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header class="top-header">
+            <h2>DCPL<span>.</span></h2>
+            <button class="menu-button">☰</button>
+        </header>
+
+        <main class="page-content">
+
+            <h2 class="rules-page-title">📜 Tournament Rules</h2>
+
+            <section class="card">
+                <h3 id="publicRulesTitle">Loading rules...</h3>
+                <div id="publicRulesContent" class="rules-content"></div>
+
+                <p id="rulesEmpty" class="rules-empty" hidden>
+                    Tournament rules have not been published yet.
+                </p>
+            </section>
+
+        </main>
+
+        <nav class="bottom-nav">
+
+            <a href="index.html">
+                <span>⌂</span>
+                Home
+            </a>
+
+            <a href="matches.html">
+                <span>🏏</span>
+                Matches
+            </a>
+
+            <a href="teams.html">
+                <span>🛡️</span>
+                Teams
+            </a>
+
+            <a href="players.html">
+                <span>👤</span>
+                Players
+            </a>
+
+            <a href="points-table.html">
+                <span>🏆</span>
+                Points
+            </a>
+
+        </nav>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const title = document.getElementById("publicRulesTitle");
+            const content = document.getElementById("publicRulesContent");
+            const empty = document.getElementById("rulesEmpty");
+
+            try {
+                const rules = JSON.parse(
+                    localStorage.getItem("dcplTournamentRules") || "null"
+                );
+
+                if (rules && rules.title && rules.content) {
+                    title.textContent = rules.title;
+                    content.textContent = rules.content;
+                } else {
+                    title.hidden = true;
+                    content.hidden = true;
+                    empty.hidden = false;
+                }
+            } catch (error) {
+                title.hidden = true;
+                content.hidden = true;
+                empty.hidden = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

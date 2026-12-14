@@ -1,0 +1,107 @@
+
+/* DCPL MATCH CENTRE */
+
+.match-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0 22px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #102747;
+    border: 1px solid #168bff;
+    border-radius: 10px;
+    color: white;
+    font-size: 23px;
+}
+
+.match-header h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.match-header h2 span {
+    color: #2695ff;
+}
+
+.match-header p {
+    font-size: 9px;
+    color: #8ca8ca;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.match-banner {
+    padding: 23px 17px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0753a5, #07152c);
+    border: 1px solid #168bff;
+    margin-bottom: 20px;
+}
+
+.match-banner span {
+    color: #8fc9ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.match-banner h1 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.match-banner p {
+    color: #c1d5ed;
+    font-size: 12px;
+}
+
+.match-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.match-tabs button {
+    flex-shrink: 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: #102039;
+    border: 1px solid #263d5c;
+    color: #b9c9dc;
+    font-size: 12px;
+}
+
+.match-tabs button.selected {
+    background: #087bff;
+    border-color: #087bff;
+    color: white;
+}
+
+.empty-match {
+    text-align: center;
+    padding: 35px 15px;
+    background: rgba(12, 27, 49, 0.9);
+    border: 1px solid rgba(40, 145, 255, 0.3);
+    border-radius: 16px;
+}
+
+.empty-match div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.empty-match h3 {
+    color: #42a3ff;
+    margin-bottom: 9px;
+}
+
+.empty-match p {
+    color: #a9bdd5;
+    font-size: 12px;
+}

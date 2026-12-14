@@ -1,0 +1,324 @@
+
+/* DCPL HOMEPAGE DESIGN */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px 20px;
+}
+
+.top-header h2 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.top-header h2 span {
+    color: #168bff;
+}
+
+.menu-button {
+    background: #102747;
+    color: #39a1ff;
+    border: 1px solid #168bff;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 20px;
+}
+
+.hero-card {
+    background: linear-gradient(
+        135deg,
+        rgba(5, 43, 88, 0.95),
+        rgba(3, 12, 30, 0.92)
+    );
+    border: 1px solid #147dff;
+    border-radius: 18px;
+    padding: 27px 18px;
+    margin: 15px 0 25px;
+    box-shadow: 0 0 20px rgba(0, 115, 255, 0.2);
+}
+
+.tagline {
+    color: #54adff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero-card h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.hero-card h1 span {
+    color: #168bff;
+    text-shadow: 0 0 15px #087bff;
+}
+
+.hero-card p:last-child {
+    color: #b5c7df;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card h3 {
+    color: #4ba5ff;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #bdcce0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:active {
+    border-color: #168bff;
+}
+.explore-section h3 {
+    color: #54adff;
+    margin-bottom: 16px;
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.explore-grid a {
+    display: flex;
+    align-items: center;
+    min-height: 55px;
+    padding: 12px;
+    background: rgba(5,25,50,.9);
+    border: 1px solid rgba(40,145,255,.3);
+    border-radius: 10px;
+    color: #dcecff;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.explore-grid a:active {
+    background: #10345d;
+    border-color: #168bff;
+    transform: scale(.97);
+}
+
+/* Increase homepage scrolling space */
+html {
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+body {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.page-content {
+  padding-bottom: 180px !important;
+}
+
+.explore-section {
+  margin-bottom: 50px;
+  padding-bottom: 40px;
+}
+
+/* Explore DCPL box improvements */
+.explore-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.explore-grid a {
+  min-height: 75px;
+  padding: 16px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Explore DCPL - Size adjustment */
+
+.explore-section {
+  margin: 18px 0 35px;
+  padding: 14px 12px 22px;
+  border-radius: 15px;
+}
+
+.explore-section h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.explore-grid {
+  gap: 10px;
+}
+
+.explore-grid a {
+  min-height: 62px;
+  padding: 11px 8px;
+  font-size: 12px;
+  border-radius: 11px;
+}
+
+/* Extra homepage scrolling */
+html,
+body {
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.page-content {
+  padding-bottom: 260px !important;
+}
+
+.explore-section {
+  margin-bottom: 70px;
+  padding-bottom: 35px;
+}
+
+/* DCPL FEATURE CENTRE */
+
+.feature-centre {
+    margin: 25px 0;
+}
+
+.feature-heading {
+    margin-bottom: 18px;
+}
+
+.feature-heading > span {
+    color: #168bff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.feature-heading h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin: 7px 0;
+}
+
+.feature-heading p {
+    color: #aebed3;
+    font-size: 13px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    min-height: 175px;
+    padding: 17px;
+    border: 1px solid #1d416a;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #122b49, #081525);
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.feature-card:active {
+    transform: scale(0.97);
+    border-color: #168bff;
+}
+
+.feature-icon {
+    font-size: 29px;
+}
+
+.feature-info h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.feature-info p {
+    color: #b5c7df;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.feature-link {
+    display: inline-block;
+    color: #48a5ff;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+@media (max-width: 340px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.feature-heading {
+    margin-bottom: 8px;
+}
+
+.feature-heading h2 {
+    margin-bottom: 3px;
+}
+
+.feature-heading p {
+    margin-top: 3px;
+}
+
+.feature-centre {
+    margin-top: 12px;
+}
+.feature-heading {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.feature-heading h2 {
+    margin-top: 3px;
+}
+.feature-centre {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.feature-grid {
+    margin-bottom: 0 !important;
+}
+.feature-card,
+.feature-card:focus,
+.feature-card:active,
+.feature-card:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}

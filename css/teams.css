@@ -1,0 +1,90 @@
+
+/* DCPL TEAMS PAGE */
+
+.teams-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0 22px;
+}
+
+.teams-header h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.teams-header h2 span {
+    color: #2695ff;
+}
+
+.teams-header p {
+    color: #8ca8ca;
+    font-size: 9px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.teams-banner {
+    padding: 24px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0753a5, #07152c);
+    border: 1px solid #168bff;
+    margin-bottom: 25px;
+}
+
+.teams-banner span {
+    color: #8fc9ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.teams-banner h1 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.teams-banner p {
+    color: #c1d5ed;
+    font-size: 12px;
+}
+
+.teams-title {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.teams-title h2 {
+    font-size: 19px;
+}
+
+.teams-title span {
+    color: #2695ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.empty-teams {
+    text-align: center;
+    padding: 35px 15px;
+    background: rgba(12, 27, 49, 0.9);
+    border: 1px solid rgba(40, 145, 255, 0.3);
+    border-radius: 16px;
+}
+
+.empty-teams div {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.empty-teams h3 {
+    color: #42a3ff;
+    margin-bottom: 9px;
+}
+
+.empty-teams p {
+    color: #a9bdd5;
+    font-size: 12px;
+    line-height: 1.6;
+}

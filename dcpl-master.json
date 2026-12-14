@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "tournament": {
+    "name": "DCPL",
+    "current_season": 1
+  },
+  "seasons": [],
+  "teams": [],
+  "players": [],
+  "matches": [],
+  "innings": [],
+  "player_performances": [],
+  "points_tables": [],
+  "rankings": [],
+  "champions": [],
+  "hall_of_fame": [],
+  "announcements": [],
+  "rules": [],
+  "tournament_settings": {},
+  "homepage": {},
+  "awards": [],
+  "records": [],
+  "audit_log": []
+}

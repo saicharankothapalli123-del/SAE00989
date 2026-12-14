@@ -1,0 +1,135 @@
+
+/* =====================================
+   DCPL PUBLIC ANNOUNCEMENTS
+===================================== */
+
+.announcements-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 14px;
+}
+
+.announcements-header h2 {
+    color: #60a5fa;
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.announcements-banner {
+    position: relative;
+    overflow: hidden;
+    margin: 15px 0 22px;
+    padding: 30px 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #12386a, #071426 85%);
+    border: 1px solid #294b75;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.announcements-banner p {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+.announcements-banner h1 {
+    color: #ffffff;
+    font-size: 29px;
+    margin: 0 0 10px;
+}
+
+.announcements-banner span {
+    color: #c4d5ec;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.announcement-list {
+    padding: 18px;
+    margin-bottom: 25px;
+    background: #0c1930;
+    border: 1px solid #203b60;
+    border-radius: 14px;
+}
+
+.announcement-list > h3 {
+    color: #60a5fa;
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+#announcementsList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.announcement-empty {
+    padding: 22px 14px;
+    text-align: center;
+    color: #9fb1ca;
+    background: #09172b;
+    border: 1px dashed #294b75;
+    border-radius: 11px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Individual announcement cards */
+
+.announcement-card {
+    padding: 18px;
+    background: linear-gradient(145deg, #102443, #09172b);
+    border: 1px solid #294b75;
+    border-left: 4px solid #3b82f6;
+    border-radius: 12px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+}
+
+.announcement-card h3 {
+    color: #93c5fd;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.announcement-card p {
+    color: #d1dced;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 7px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.announcement-card small,
+.announcement-date {
+    display: block;
+    color: #8fa9ca;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .announcements-banner {
+        padding: 25px 16px;
+    }
+
+    .announcements-banner h1 {
+        font-size: 25px;
+    }
+
+    .announcement-list {
+        padding: 15px;
+    }
+
+    .announcement-card {
+        padding: 15px;
+    }
+}

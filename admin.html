@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>DCPL | Admin Panel</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="app-container">
+
+<header class="admin-header">
+    <h2>DCPL ADMIN</h2>
+    <a href="index.html" class="back-btn">← Website</a>
+</header>
+
+<section class="admin-banner">
+    <p>DCPL MANAGEMENT SYSTEM</p>
+    <h1>Admin Dashboard</h1>
+    <span>Manage your complete cricket league.</span>
+</section>
+
+<!-- DASHBOARD -->
+<section class="admin-section card">
+    <h3>📊 Dashboard Overview</h3>
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <span id="teamCount">0</span><p>Teams</p>
+        </div>
+        <div class="dashboard-card">
+            <span id="playerCount">0</span><p>Team Records</p>
+        </div>
+        <div class="dashboard-card">
+            <span id="matchCount">0</span><p>Matches</p>
+        </div>
+        <div class="dashboard-card">
+            <span id="announcementCount">0</span><p>Announcements</p>
+        </div>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+<section class="admin-section card">
+    <h3>📅 Season Management</h3>
+    <div class="admin-grid">
+        <a href="#seasons">Manage Seasons</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>🏏 Match Centre</h3>
+    <div class="admin-grid">
+        <a href="#matches">Match Management</a>
+        <a href="#scores">Score Management</a>
+        <a href="#playerPerformance">Player Performance</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>👥 Team Management</h3>
+    <div class="admin-grid">
+        <a href="#teams">Manage Teams</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>🏆 Tournament Management</h3>
+    <div class="admin-grid">
+        <a href="#points">Points Table</a>
+        <a href="#tournament">Tournament Stages</a>
+        <a href="#champions">Season Champions</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>📈 Team Performance</h3>
+    <div class="admin-grid">
+        <a href="#statistics">Team Statistics</a>
+        <a href="#rankings">Team Rankings</a>
+        <a href="#comparison">Team Comparison</a>
+        <a href="#career">Career Records</a>
+        <a href="#hall">Hall of Fame</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>📢 Content Management</h3>
+    <div class="admin-grid">
+        <a href="#announcements">Announcements</a>
+        <a href="#rules">Rules Management</a>
+    </div>
+</section>
+
+<section class="admin-section card">
+    <h3>💾 Data Management</h3>
+    <div class="admin-grid">
+        <a href="#data">JSON Import / Export</a>
+        <a href="delete.html">Delete Management</a>
+    </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons" class="admin-section card admin-form">
+    <h3>📅 Season Management</h3>
+    <p>Create and manage DCPL seasons.</p>
+
+    <form id="seasonForm">
+        <input type="hidden" id="seasonId">
+        <label>Season Name</label>
+        <input type="text" id="seasonName" placeholder="Example: DCPL Season 2" required>
+        <label>Season Year</label>
+        <input type="number" id="seasonYear" placeholder="2027" min="2000" max="2100" required>
+        <button type="submit" class="primary-btn" id="seasonSaveButton">Create Season</button>
+        <button type="button" class="primary-btn" id="seasonCancelEdit" hidden>Cancel Edit</button>
+    </form>
+
+    <p id="seasonMessage"></p>
+    <div class="season-active-card">
+        <h3>🟢 Active Season</h3>
+        <div id="activeSeasonDisplay">No active season selected.</div>
+    </div>
+    <h3>📚 All Seasons</h3>
+    <div id="seasonList">No seasons created yet.</div>
+</section>
+
+<!-- TEAMS -->
+<section id="teams" class="admin-section card admin-form">
+    <h3>🏏 Team Management</h3>
+    <form id="teamForm">
+        <label>Team Name</label>
+        <input id="teamName" type="text" placeholder="Enter team name" required>
+        <label>Short Name</label>
+        <input id="teamShortName" type="text" placeholder="Example: DW" maxlength="6" required>
+        <label>Team Logo URL (Optional)</label>
+        <input id="teamLogo" type="url" placeholder="Logo URL">
+        <button type="submit" class="primary-btn">Add Team</button>
+    </form>
+    <p id="teamMessage"></p>
+    <h3>Registered Teams</h3>
+    <div id="teamList">No teams added yet.</div>
+</section>
+
+<!-- MATCHES -->
+<section id="matches" class="admin-section card admin-form">
+    <h3>🏏 Match Management</h3>
+    <p>Create and manage DCPL fixtures.</p>
+    <form id="matchForm">
+        <label>Team A</label>
+        <select id="teamA" required><option value="">Select Team A</option></select>
+        <label>Team B</label>
+        <select id="teamB" required><option value="">Select Team B</option></select>
+        <label>Match Date</label>
+        <input type="date" id="matchDate" required>
+        <label>Match Type</label>
+        <select id="matchType" required>
+            <option value="">Select Match Type</option>
+            <option value="League">League Match</option>
+            <option value="Qualifier">Qualifier</option>
+            <option value="Eliminator">Eliminator</option>
+            <option value="Final">Final</option>
+        </select>
+        <button type="submit" class="primary-btn">Create Match</button>
+    </form>
+    <p id="matchMessage"></p>
+</section>
+
+<!-- SCORES -->
+<section id="scores" class="admin-section card admin-form">
+    <h3>📊 Score Management</h3>
+    <p>Update scores and publish match results.</p>
+    <form id="scoreForm">
+        <label>Select Match</label>
+        <select id="scoreMatch" required><option value="">Select Match</option></select>
+        <label>Result Type</label>
+        <select id="resultType">
+            <option value="Win">Win</option>
+            <option value="Tie">Tie</option>
+            <option value="No Result">No Result</option>
+        </select>
+        <div id="scoreDetails">
+            <h3>First Team Score</h3>
+            <label>Runs</label>
+            <input type="number" id="runsA" min="0">
+            <label>Wickets</label>
+            <input type="number" id="wicketsA" min="0" max="10">
+            <label>Overs</label>
+            <input type="number" id="oversA" min="0" max="20" step="0.1">
+            <h3>Second Team Score</h3>
+            <label>Runs</label>
+            <input type="number" id="runsB" min="0">
+            <label>Wickets</label>
+            <input type="number" id="wicketsB" min="0" max="10">
+            <label>Overs</label>
+            <input type="number" id="oversB" min="0" max="20" step="0.1">
+        </div>
+        <div id="winnerField">
+            <label>Winning Team</label>
+            <select id="winningTeam"><option value="">Select Winner</option></select>
+        </div>
+        <button type="submit" class="primary-btn">Save Match Result</button>
+    </form>
+    <p id="scoreMessage"></p>
+    <h3>📋 Completed Matches</h3>
+    <div id="completedMatchList">No results available.</div>
+</section>
+
+
+<!-- PLAYER PERFORMANCE -->
+<section id="playerPerformance" class="admin-section card admin-form">
+    <h3>🏏 Player Performance Management</h3>
+    <p>Record individual batting and bowling performance.</p>
+
+    <form id="performanceForm">
+        <label>Select Completed Match</label>
+        <select id="performanceMatch" required>
+            <option value="">Select Match</option>
+        </select>
+
+        <h3 id="performanceTeamA">First Team Player</h3>
+
+        <label>Player Name</label>
+        <input type="text" id="playerNameA"
+               placeholder="Enter Team A player name" required>
+
+        <label>Runs Scored</label>
+        <input type="number" id="playerRunsA" min="0" required>
+
+        <label>Balls Faced</label>
+        <input type="number" id="playerBallsA" min="0" required>
+
+        <label>Overs Bowled</label>
+        <input type="number" id="playerOversA" min="0" max="20" step="0.1" value="0">
+
+        <label>Runs Conceded</label>
+        <input type="number" id="playerConcededA" min="0" value="0">
+
+        <label>Wickets Taken</label>
+        <input type="number" id="playerWicketsA" min="0" max="10" value="0">
+
+        <label>Hat-Tricks</label>
+        <input type="number" id="playerHatTricksA" min="0" value="0">
+
+        <hr>
+
+        <h3 id="performanceTeamB">Second Team Player</h3>
+
+        <label>Player Name</label>
+        <input type="text" id="playerNameB"
+               placeholder="Enter Team B player name" required>
+
+        <label>Runs Scored</label>
+        <input type="number" id="playerRunsB" min="0" required>
+
+        <label>Balls Faced</label>
+        <input type="number" id="playerBallsB" min="0" required>
+
+        <label>Overs Bowled</label>
+        <input type="number" id="playerOversB" min="0" max="20" step="0.1" value="0">
+
+        <label>Runs Conceded</label>
+        <input type="number" id="playerConcededB" min="0" value="0">
+
+        <label>Wickets Taken</label>
+        <input type="number" id="playerWicketsB" min="0" max="10" value="0">
+
+        <label>Hat-Tricks</label>
+        <input type="number" id="playerHatTricksB" min="0" value="0">
+
+        <button type="submit" class="primary-btn">
+            Save Player Performance
+        </button>
+    </form>
+
+    <p id="performanceMessage"></p>
+</section>
+
+
+<!-- POINTS TABLE -->
+<section id="points" class="admin-section card admin-form">
+    <h3>🏆 Points Table Management</h3>
+    <p>Points are calculated automatically from completed match results.</p>
+    <a href="points-table.html" class="primary-btn">View Points Table</a>
+</section>
+
+<!-- TOURNAMENT AND PLAYOFF MANAGEMENT -->
+<section id="tournament" class="admin-section card admin-form">
+    <h3>🥇 Tournament & Playoff Management</h3>
+    <p>Manage tournament status, playoff format, teams and match results.</p>
+    <label>Tournament Status</label>
+    <select id="tournamentStatus">
+        <option value="Upcoming">Upcoming</option>
+        <option value="Ongoing">Ongoing</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <button type="button" class="primary-btn" id="saveTournament">Save Tournament Status</button>
+    <p id="tournamentMessage"></p>
+    <hr>
+    <h3>🏆 Playoff Settings</h3>
+    <label>Number of Qualifying Teams</label>
+    <select id="playoffTeamCount">
+        <option value="2">2 Teams</option>
+        <option value="4" selected>4 Teams</option>
+        <option value="6">6 Teams</option>
+        <option value="8">8 Teams</option>
+    </select>
+    <label>Playoff Format</label>
+    <select id="playoffFormat">
+        <option value="custom">Custom Playoffs</option>
+        <option value="ipl">Qualifier / Eliminator Format</option>
+        <option value="knockout">Knockout Format</option>
+    </select>
+    <button type="button" class="primary-btn" id="generatePlayoffs">Generate Playoff Matches</button>
+    <button type="button" class="primary-btn" id="resetPlayoffs">Reset Playoffs</button>
+    <p id="playoffMessage"></p>
+    <hr>
+    <h3>📝 Edit Playoff Matches</h3>
+    <p>Change match names, select teams and update match results.</p>
+    <div id="playoffMatchEditor">No playoff matches generated yet.</div>
+    <hr>
+    <h3>🏆 Playoff Bracket</h3>
+    <div id="playoffBracket">Generate playoff matches to view the bracket.</div>
+</section>
+
+
+<!-- TEAM RANKINGS -->
+<section id="rankings" class="admin-section card">
+    <h3>⭐ Team Rankings</h3>
+    <p>View team performance rankings.</p>
+    <a href="rankings.html" class="primary-btn">View Rankings</a>
+</section>
+
+<!-- TEAM COMPARISON -->
+<section id="comparison" class="admin-section card">
+    <h3>⚖️ Team Comparison</h3>
+    <p>Compare DCPL team performances.</p>
+    <a href="comparison.html" class="primary-btn">Open Comparison</a>
+</section>
+
+<!-- CAREER RECORDS -->
+<section id="career" class="admin-section card">
+    <h3>📋 Career Records</h3>
+    <p>View historical team records.</p>
+    <a href="career.html" class="primary-btn">View Career Records</a>
+</section>
+
+<!-- HALL OF FAME MANAGEMENT -->
+<section id="hall" class="admin-section card admin-form">
+    <h3>🏅 Hall of Fame Management</h3>
+    <p>Manage champions, legendary players and special achievements.</p>
+    <h3>🏆 Champions</h3>
+    <form id="hallChampionForm">
+        <input type="hidden" id="hallChampionId">
+        <label>Season</label>
+        <input type="text" id="hallChampionSeason" placeholder="Example: DCPL Season 1" required>
+        <label>Winning Team</label>
+        <input type="text" id="hallChampionTeam" placeholder="Enter champion team" required>
+        <button type="submit" id="hallChampionSave">Add Champion</button>
+        <button type="button" id="hallChampionCancel" hidden>Cancel Edit</button>
+    </form>
+    <p id="hallChampionMessage"></p>
+    <div id="hallChampionList"></div>
+    <hr>
+    <h3>👑 Legendary Players</h3>
+    <form id="hallLegendForm">
+        <input type="hidden" id="hallLegendId">
+        <label>Player Name</label>
+        <input type="text" id="hallLegendName" placeholder="Enter player name" required>
+        <label>Team Name</label>
+        <input type="text" id="hallLegendTeam" placeholder="Enter team name" required>
+        <label>Achievement</label>
+        <input type="text" id="hallLegendAchievement" placeholder="Example: Best Player of the Season" required>
+        <button type="submit" id="hallLegendSave">Add Legendary Player</button>
+        <button type="button" id="hallLegendCancel" hidden>Cancel Edit</button>
+    </form>
+    <p id="hallLegendMessage"></p>
+    <div id="hallLegendList"></div>
+    <hr>
+    <h3>⭐ Special Achievements</h3>
+    <form id="hallAchievementForm">
+        <input type="hidden" id="hallAchievementId">
+        <label>Achievement Title</label>
+        <input type="text" id="hallAchievementTitle" placeholder="Example: Highest Team Score" required>
+        <label>Player or Team Name</label>
+        <input type="text" id="hallAchievementPerson" placeholder="Enter player or team name" required>
+        <label>Achievement Details</label>
+        <textarea id="hallAchievementDetails" placeholder="Describe the achievement" required></textarea>
+        <button type="submit" id="hallAchievementSave">Add Achievement</button>
+        <button type="button" id="hallAchievementCancel" hidden>Cancel Edit</button>
+    </form>
+    <p id="hallAchievementMessage"></p>
+    <div id="hallAchievementList"></div>
+</section>
+
+<!-- ANNOUNCEMENTS: KEEP INSIDE EXISTING ADMIN -->
+<section id="announcements" class="admin-section card admin-form">
+    <h3>📢 Announcements</h3>
+    <form id="announcementForm">
+        <label>Announcement Title</label>
+        <input type="text" id="announcementTitle" placeholder="Enter title" required>
+        <label>Announcement Message</label>
+        <textarea id="announcementText" placeholder="Enter announcement" required></textarea>
+        <button type="submit" class="primary-btn">Publish Announcement</button>
+    </form>
+    <p id="announcementMessage"></p>
+    <div id="announcementList"></div>
+</section>
+
+<!-- RULES -->
+
+<!-- TOURNAMENT RULES MANAGEMENT -->
+<section id="rules" class="admin-section card admin-form">
+    <h3>📜 Tournament Rules Management</h3>
+    <p>Add or update the official DCPL tournament rules.</p>
+
+    <form id="rulesForm">
+        <label>Rules Title</label>
+        <input
+            type="text"
+            id="rulesTitle"
+            placeholder="Example: DCPL Tournament Rules"
+            required
+        >
+
+        <label>Rules Content</label>
+        <textarea
+            id="rulesContent"
+            placeholder="Enter DCPL tournament rules..."
+            rows="10"
+            required
+        ></textarea>
+
+        <button type="submit" class="primary-btn">
+            💾 Save Tournament Rules
+        </button>
+    </form>
+
+    <p id="rulesMessage"></p>
+
+    <hr>
+
+    <h3>📋 Current Rules Preview</h3>
+    <div id="adminRulesPreview">
+        No tournament rules saved yet.
+    </div>
+</section>
+
+
+<!-- SEASON CHAMPIONS MANAGEMENT -->
+<section id="champions" class="admin-section card admin-form">
+    <h3>🏆 Season Champions Management</h3>
+    <p>Add and manage official DCPL season winners.</p>
+
+    <form id="championForm">
+
+        <label>Season</label>
+        <select id="championSeason" required>
+            <option value="">Select Season</option>
+        </select>
+
+        <label>Champion Team</label>
+        <select id="championTeam" required>
+            <option value="">Select Champion Team</option>
+        </select>
+
+        <label>Runner-up Team</label>
+        <input type="text" id="championRunnerUp"
+               placeholder="Enter runner-up team">
+
+        <label>Winning Captain</label>
+        <input type="text" id="championCaptain"
+               placeholder="Enter captain name">
+
+        <label>Final Match Result</label>
+        <input type="text" id="championResult"
+               placeholder="Example: Won by 25 runs">
+
+        <label>Trophy Image URL (Optional)</label>
+        <input type="url" id="championTrophy"
+               placeholder="Paste trophy image URL">
+
+        <button type="submit" class="primary-btn">
+            Save Champion
+        </button>
+    </form>
+
+    <p id="championMessage"></p>
+
+    <h3>📚 Saved Season Champions</h3>
+    <div id="championList"></div>
+</section>
+
+<!-- JSON DATA -->
+<section id="data" class="admin-section card admin-form">
+    <h3>💾 JSON Import / Export</h3>
+    <p>Backup or restore your DCPL data.</p>
+    <button type="button" class="primary-btn" id="exportData">Export DCPL Data</button>
+    <label>Import JSON Backup</label>
+    <input type="file" id="importFile" accept=".json,application/json">
+    <button type="button" class="primary-btn" id="importData">Import DCPL Data</button>
+    <p id="dataMessage"></p>
+</section>
+
+</div>
+
+<script src="js/admin.js"></script>
+<script src="js/seasons.js"></script>
+<script>
+console.log("Matches:", localStorage.getItem("dcplMatches"));
+console.log("Scores:", localStorage.getItem("dcplScores"));
+</script>
+  
+  
+<script src="js/player-performance.js"></script>
+<script src="js/hall-of-fame.js"></script>
+<script src="js/playoffs.js"></script>
+<script src="js/announcements.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/champions.js"></script>
+</body>
+</html>

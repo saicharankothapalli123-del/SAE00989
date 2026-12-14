@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b18">
+    <title>DCPL - Player Performance Management</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/performance-admin.css">
+</head>
+<body>
+
+<main class="performance-admin-container">
+
+    <header class="performance-header">
+        <div>
+            <h2>DCPL<span>.</span></h2>
+            <small>ADMINISTRATION PANEL</small>
+        </div>
+        <a href="admin-dashboard.html" class="back-btn">← Dashboard</a>
+    </header>
+
+    <section class="performance-banner">
+        <p>PLAYER PERFORMANCE</p>
+        <h1>Manage Player Statistics</h1>
+        <span>Edit individual batting and bowling records.</span>
+    </section>
+
+    <section class="performance-form-card">
+        <h2>Edit Match Performance</h2>
+        <p class="section-description">Select a match to load its saved player performance.</p>
+
+        <form id="performanceEditForm">
+
+            <label>Select Match</label>
+            <select id="performanceEditMatch" required>
+                <option value="">Select Match</option>
+            </select>
+
+            <div id="performanceEditFields" style="display:none;">
+
+                <h3 id="editTeamAHeading">First Team Player</h3>
+
+                <label>Player Name</label>
+                <input type="text" id="editPlayerNameA" required>
+
+                <label>Batting Runs</label>
+                <input type="number" id="editRunsA" min="0" required>
+
+                <label>Balls Faced</label>
+                <input type="number" id="editBallsA" min="0" required>
+
+                <label>Bowling Overs</label>
+                <input type="number" id="editOversA" min="0" step="0.1" required>
+
+                <label>Runs Conceded</label>
+                <input type="number" id="editConcededA" min="0" required>
+
+                <label>Wickets</label>
+                <input type="number" id="editWicketsA" min="0" max="10" required>
+
+                <label>Hat-tricks</label>
+                <input type="number" id="editHatTricksA" min="0" required>
+
+                <h3 id="editTeamBHeading">Second Team Player</h3>
+
+                <label>Player Name</label>
+                <input type="text" id="editPlayerNameB" required>
+
+                <label>Batting Runs</label>
+                <input type="number" id="editRunsB" min="0" required>
+
+                <label>Balls Faced</label>
+                <input type="number" id="editBallsB" min="0" required>
+
+                <label>Bowling Overs</label>
+                <input type="number" id="editOversB" min="0" step="0.1" required>
+
+                <label>Runs Conceded</label>
+                <input type="number" id="editConcededB" min="0" required>
+
+                <label>Wickets</label>
+                <input type="number" id="editWicketsB" min="0" max="10" required>
+
+                <label>Hat-tricks</label>
+                <input type="number" id="editHatTricksB" min="0" required>
+
+                <button type="submit" class="performance-save-btn">
+                    Update Player Performance
+                </button>
+
+            </div>
+        </form>
+
+        <p id="performanceEditMessage" class="performance-message"></p>
+    </section>
+
+    <footer>DCPL 2.0 • Player Performance Management</footer>
+
+</main>
+
+<script src="js/performance-admin.js"></script>
+</body>
+</html>
